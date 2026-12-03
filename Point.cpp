@@ -1,10 +1,12 @@
 #include "Point.h"
 #include <iostream>
+#include <cstring>
 
 Point::Point()
 {
 	_coord = new int[2];
-	_coord[0] = _coord[1] = 0;
+	_coord[0] = 0;
+	_coord[1] = 0;
 }
 
 Point::Point(int x, int y)
@@ -16,33 +18,38 @@ Point::Point(int x, int y)
 
 Point::Point(const Point& other)
 {
-	delete _coord;
-	_coord = other._coord;
+	_coord = new int[2];
+	_coord[0] = other._coord[0];
+	_coord[1] = other._coord[1];
 }
 
 Point::~Point()
 {
-	delete _coord;
+	delete[] _coord;
 }
 
 Point& Point::operator=(const Point& other)
 {
-	delete _coord;
+	if (this == &other)
+	{
+		return *this;
+	}
+
+	delete[] _coord;
 	_coord = new int[2];
-	memcpy(_coord, other._coord, 2);
+	std::memcpy(_coord, other._coord, 2 * sizeof(int));
 	return *this;
 }
 
-int Point::getX() const 
-{ 
-	return _coord[0]; 
+int Point::getX() const
+{
+	return _coord[0];
 }
 
 int Point::getY() const
-{ 
-	return _coord[1]; 
+{
+	return _coord[1];
 }
-
 
 std::ostream& operator<<(std::ostream& os, const Point& p)
 {
